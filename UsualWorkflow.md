@@ -1,5 +1,5 @@
 
-The most simple way of generating a bootable image using debootstick is to follow the following steps.
+The most simple way of generating a bootable image using debootstick is to follow the steps listed below.
 
 1. Generate a chroot environment:
  ```
