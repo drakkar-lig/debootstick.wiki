@@ -31,4 +31,4 @@ $ exit	# from chroot
 
 # debootstick, kvm, etc.
 
-The chroot environment is now ready to be used by debootstick, and you may follow the [usual workflow](UsualWorkflow), starting at step 2.
+The chroot environment is now ready to be used by debootstick, and you may follow the [usual workflow](Usual-Workflow), starting at step 2.
