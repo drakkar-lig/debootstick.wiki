@@ -18,7 +18,7 @@ debootstick also needs a small set of packages installed in the image. Thus, if 
 I: draft image - installing packages: <list-of-packages>
 [...]
 ```
-Installing these missing packages when running debootstrap (i.e. using `--include=<list-of-packages>`) would cause this message to disappear (and debootstick to run faster). 
+Installing these missing packages when running debootstrap (by using option `--include=<list-of-packages>`) would cause this message to disappear (and debootstick to run faster). 
 
 # Issue with Ubuntu 12.04 (Precise)
 
