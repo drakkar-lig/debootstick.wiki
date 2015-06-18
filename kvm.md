@@ -10,7 +10,7 @@ $ cp img.dd img_on_drive; truncate -s 2G img_on_drive
 # Running kvm
 You can then test the image with kvm.
 ```
-$ kvm -hda img_on_drive
+$ kvm -hda img_on_drive -m 1024
 ```
 
 # Using kvm serial terminal
@@ -22,7 +22,7 @@ In order to achieve this, we can use the following options of kvm:
 
 The added value of this is that you can test the OS without leaving your current terminal. Here is a sample test:
 ```
-$ kvm -hda img_on_drive -serial mon:stdio -nographic
+$ kvm -m 1024 -hda img_on_drive -serial mon:stdio -nographic
 [...grub menu...]
 [...possibly kernel messages...]
 [...]
@@ -48,3 +48,5 @@ It is possible to test the UEFI boot by adding the following kvm option:
 
 Recent operating systems provide this file at path `/usr/share/ovmf/OVMF.fd` if you install the package `ovmf`.
 
+# Troubleshooting
+The default amount of memory is 128Mb, which is very low for operating systems nowadays. If the system fails to boot for obscure reasons, try to increase this amount by using the `-m` option.
