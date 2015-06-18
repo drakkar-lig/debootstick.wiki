@@ -25,7 +25,6 @@ The OS embedded in official Ubuntu docker images is slightly customized. In part
 $ chroot .
 $ rm /usr/sbin/policy-rc.d
 $ dpkg-divert --remove /sbin/initctl
-$ mv /sbin/initctl.distrib /sbin/initctl
 $ exit	# from chroot
 ```
 
