@@ -21,9 +21,9 @@ The most simple way of generating a bootable image using debootstick is to follo
  
 4. Test it with kvm.
  ```
- $ cp /tmp/img /tmp/imgtest    # let's work on a copy
- $ truncate -s 2G /tmp/imgtest # simulate a copy on a 2G-large USB stick
- $ kvm -hda /tmp/imgtest       # the test itself
+ $ cp /tmp/img /tmp/imgtest      # let's work on a copy
+ $ truncate -s 2G /tmp/imgtest   # simulate a copy on a 2G-large USB stick
+ $ kvm -m 1024 -hda /tmp/imgtest # the test itself
  ```
  
 5. Copy the boot image to a USB stick or disk.
