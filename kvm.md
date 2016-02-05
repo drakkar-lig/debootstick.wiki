@@ -14,13 +14,25 @@ $ kvm -hda img_on_drive -m 1024
 ```
 
 # Using kvm serial terminal
-When working on a minimal OS (no graphical system), it is often convenient to disable the graphical window of kvm, and to use the emulated serial line of the virtual machine instead.
+When working on a minimal OS (no graphical system), it is often convenient to disable the graphical window of kvm, and to use the emulated serial line of the virtual machine instead. The added value of this is that you can test the OS without leaving your current terminal.
+
 In order to achieve this, we can use the following options of kvm:
 ```
 -serial mon:stdio -nographic
 ```
 
-The added value of this is that you can test the OS without leaving your current terminal. Here is a sample test:
+You also need to let your OS know it should use its serial console. 
+With systemd-based OSes, adding the kernel bootarg "console=ttyS0" is enough.
+You can achieve this by editing the grub entry at bootup (select the entry and type 'e' when the grub screen appears).
+
+Another option is to have this option in the generated image.
+You can achieve this by adding the following option to your debootstick command line:
+```
+--config-kernel-bootargs console=ttyS0
+```
+(In this case, you may want to regenerate the final image without this option when you are done with kvm tests.)
+
+Here is a sample test:
 ```
 $ kvm -m 1024 -hda img_on_drive -serial mon:stdio -nographic
 [...grub menu...]
