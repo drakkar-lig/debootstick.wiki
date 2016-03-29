@@ -6,9 +6,9 @@ Exporting the filesystem tree of a docker container can be done by using the `do
 
 If what we have is not a container but a docker image, we will have to generate a container from the image first. Here is the most atomic way to do it:
 ```
-$ docker run --name mycontainer ubuntu:14.04 true
+$ docker create --name mycontainer ubuntu:14.04
 ```
-We request a new container to be created from image `ubuntu:14.04`, in order to run the command `/bin/true` (it is a command that does nothing, but since we need one...).
+We request a new container to be created from image `ubuntu:14.04`.
 
 We can now retrieve the content of this container, and then remove it.
 ```
