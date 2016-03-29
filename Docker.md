@@ -4,11 +4,10 @@ __Docker__ is a convenient tool when setting up an operating system. But, at the
 
 Exporting the filesystem tree of a docker container can be done by using the `docker export` command. 
 
-If what we have is not a container but a docker image, we will have to generate a container from the image first. Here is the most atomic way to do it:
+If what we have is not a container but a docker image, we will have to generate a container from the image (`ubuntu:14.04` in this example) first:
 ```
 $ docker create --name mycontainer ubuntu:14.04
 ```
-We request a new container to be created from image `ubuntu:14.04`.
 
 We can now retrieve the content of this container, and then remove it.
 ```
