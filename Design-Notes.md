@@ -18,7 +18,7 @@ Most Linux-based distributions provide an official bootable image with the follo
 
 These 2 factors lead to:
 * a high complexity (especially when you want the user to be able to modify files included in the compressed read-only filesystem...)
-* a very low OS lifetime (linux kernel and bootloader update is not possible, which is a major security issue; the filesystem compression technique is counter-productive over the long-term, because when you modify a file, you store the new version uncompressed, and the filesystem image storing the old version will remain unchanged...).
+* a very short OS lifetime (linux kernel and bootloader update is not possible, which is a major security issue; the filesystem compression technique is counter-productive over the long-term, because when you modify a file, you store the new version uncompressed, and the filesystem image storing the old version will remain unchanged...).
 
 As a result, this kind of bootable image is usually restricted to installation purposes.
 
