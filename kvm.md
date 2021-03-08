@@ -14,11 +14,11 @@ $ kvm -hda img_on_drive -m 1024
 ```
 
 # Using kvm serial terminal
-When working on a minimal OS (no graphical system), it is often convenient to disable the graphical window of kvm, and to use the emulated serial line of the virtual machine instead. The added value of this is that you can test the OS without leaving your current terminal.
+When working on a minimal OS (no graphical system), it is often convenient to use the emulated serial line of the virtual machine. The added value of this is that you can test the OS without leaving your current terminal.
 
-In order to achieve this, we can use the following options of kvm:
+In order to achieve this, we can use the following option of kvm:
 ```
--serial mon:stdio -nographic
+-serial mon:stdio
 ```
 
 You also need to let your OS know it should use its serial console. 
@@ -34,7 +34,7 @@ You can achieve this by adding the following option to your debootstick command 
 
 Here is a sample test:
 ```
-$ kvm -m 1024 -hda img_on_drive -serial mon:stdio -nographic
+$ kvm -m 1024 -drive file=img_on_drive,media=disk,format=raw -serial mon:stdio
 [...grub menu...]
 [...possibly kernel messages...]
 [...]
@@ -52,6 +52,25 @@ root@localhost:~# init 0
 $  # back to your initial terminal
 ```
 
+# Testing the installer mode
+To test the installer mode, you should obviously generate the image with appropriate option:
+```
+$ debootstick --system-type installer [...]
+```
+
+kvm should be started with a secondary disk, larger that the generated image, in order to simulate the machine internal disk to migrate to.
+This blank disk can be created using:
+```
+$ touch /tmp/big-disk.dd
+$ truncate -S 1T /tmp/big-disk.dd
+```
+
+Then, kvm should be started with two simulated disks:
+```
+$ kvm -m 1024 -serial mon:stdio -drive file=img_on_drive,media=disk,format=raw \
+                                -drive file=/tmp/big-disk.dd,media=disk,format=raw
+```
+
 # Testing the UEFI boot
 It is possible to test the UEFI boot by adding the following kvm option:
 ```
@@ -60,5 +79,22 @@ It is possible to test the UEFI boot by adding the following kvm option:
 
 Recent operating systems provide this file at path `/usr/share/ovmf/OVMF.fd` if you install the package `ovmf`.
 
+
+# Simulating disks with non-default sector size
+
+This can be achieved by using qemu disk driver `virtio-blk-pci` and its options `logical_block_size` and `physical_block_size`.
+At the time of this writing, the default BIOS cannot boot such a device, but we can use UEFI and OVMF as described above.
+
+For instance, the following command starts kvm with:
+* our debootstick image as a first disk, using the default driver (IDE)
+* a secondary disk and its `virtio-blk-pci` driver with options simulating 4K native format
+```
+$ kvm -bios /usr/share/ovmf/OVMF.fd -serial mon:stdio -m 4096 \
+      -drive file=img_on_drive,media=disk,format=raw
+      -drive file=/tmp/big-disk.dd,if=none,id=bigdisk,format=raw
+      -device virtio-blk-pci,scsi=off,bus=pci.0,drive=bigdisk,logical_block_size=4096,physical_block_size=4096
+```
+
 # Troubleshooting
+
 The default amount of memory is 128Mb, which is very low for operating systems nowadays. If the system fails to boot for obscure reasons, try to increase this amount by using the `-m` option.
