@@ -79,8 +79,32 @@ It is possible to test the UEFI boot by adding the following kvm option:
 
 Recent operating systems provide this file at path `/usr/share/ovmf/OVMF.fd` if you install the package `ovmf`.
 
+# Testing Secure-Boot
+
+Note: as of now (march 22, 2021), handling of Secure-Boot is not merged into the main branch yet.
+
+It is possible to test Secure Boot by using the following steps (assuming debian bullseye host OS):
+```
+$ apt install ovmf
+$ cp /usr/share/OVMF/OVMF_CODE.secboot.fd .
+$ cp /usr/share/OVMF/OVMF_VARS.ms.fd .
+```
+Then, add the following options to your `qemu` command line:
+```
+-machine pc-q35-2.5,smm=on \
+-global driver=cfi.pflash01,property=secure,value=on \
+-drive if=pflash,format=raw,unit=0,file=OVMF_CODE.secboot.fd,readonly=on \
+-drive if=pflash,format=raw,unit=1,file=OVMF_VARS.ms.fd \
+-global ICH9-LPC.disable_s3=1
+```
+On first boot, the UEFI shell may be started, because this is the 1st entry in default boot order.
+You can type "exit", then the BIOS configuration interface will be printed.
+Select `Boot Maintenance Manager`, `Boot Options`, `Change Boot Order` and set the qemu disk first.
+Then reset the virtual machine.
 
 # Simulating disks with non-default sector size
+
+Note: as of now (march 22, 2021), handling of non-default sector size is not merged into the main branch yet.
 
 This can be achieved by using qemu disk driver `virtio-blk-pci` and its options `logical_block_size` and `physical_block_size`.
 At the time of this writing, the default BIOS cannot boot such a device, but we can use UEFI and OVMF as described above.
