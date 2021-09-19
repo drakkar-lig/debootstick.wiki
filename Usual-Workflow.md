@@ -8,7 +8,7 @@ The most simple way of generating a bootable image using debootstick is to follo
  
 2. Customize it:
  ```
- $ chroot /tmp/trusty_chroot
+ $ chroot /tmp/focal_chroot
  $ passwd       # update root password
  $ [...]        # other customizations
  $ exit         # exit from chroot
@@ -16,7 +16,7 @@ The most simple way of generating a bootable image using debootstick is to follo
  
 3. Generate the bootable image:
  ```
- $ debootstick /tmp/trusty_chroot /tmp/img
+ $ debootstick /tmp/focal_chroot /tmp/img
  ```
  
 4. Test it with kvm.
