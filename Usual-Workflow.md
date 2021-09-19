@@ -3,7 +3,7 @@ The most simple way of generating a bootable image using debootstick is to follo
 
 1. Generate a chroot environment:
  ```
- $ debootstrap --arch=amd64 --variant=minbase trusty /tmp/trusty_chroot
+ debootstrap --arch=amd64 --variant=minbase focal /tmp/focal_chroot # use different path in case /tmp/ is mounted noexec
  ```
  
 2. Customize it:
