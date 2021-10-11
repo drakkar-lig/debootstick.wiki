@@ -58,7 +58,7 @@ To test the installer mode, you should obviously generate the image with appropr
 $ debootstick --system-type installer [...]
 ```
 
-kvm should be started with a secondary disk, larger that the generated image, in order to simulate the machine internal disk to migrate to.
+kvm should be started with a secondary disk, larger than the generated image, in order to simulate the machine internal disk to migrate to.
 This blank disk can be created using:
 ```
 $ touch /tmp/big-disk.dd
