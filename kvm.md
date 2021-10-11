@@ -102,6 +102,13 @@ You can type "exit", then the BIOS configuration interface will be printed.
 Select `Boot Maintenance Manager`, `Boot Options`, `Change Boot Order` and set the qemu disk first.
 Then reset the virtual machine.
 
+When booted, you can check whether Secure Boot is enabled by using `mokutil --sb-state`:
+```
+root@vm-debian:~# mokutil --sb-state
+SecureBoot enabled
+root@vm-debian:~#
+```
+
 # Simulating disks with non-default sector size
 
 Note: as of now (march 22, 2021), handling of non-default sector size is not merged into the main branch yet.
