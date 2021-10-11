@@ -62,7 +62,7 @@ kvm should be started with a secondary disk, larger than the generated image, in
 This blank disk can be created using:
 ```
 $ touch /tmp/big-disk.dd
-$ truncate -S 1T /tmp/big-disk.dd
+$ truncate -s 1T /tmp/big-disk.dd
 ```
 
 Then, kvm should be started with two simulated disks:
