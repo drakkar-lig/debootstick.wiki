@@ -81,7 +81,9 @@ Recent operating systems provide this file at path `/usr/share/ovmf/OVMF.fd` if 
 
 # Testing Secure-Boot
 
-Note: as of now (march 22, 2021), handling of Secure-Boot is not merged into the main branch yet.
+Note: as of now (January 20, 2022), handling of Secure-Boot is not merged into the main branch yet.
+
+However, if you recently [installed debootstick from the PPA](https://github.com/drakkar-lig/debootstick/wiki/Installation#installation-from-ppa-ubuntu), you have it available.
 
 It is possible to test Secure Boot by using the following steps (assuming debian bullseye host OS):
 ```
@@ -111,7 +113,9 @@ root@vm-debian:~#
 
 # Simulating disks with non-default sector size
 
-Note: as of now (march 22, 2021), handling of non-default sector size is not merged into the main branch yet.
+Note: as of now (January 20, 2022), handling of non-default sector size is not merged into the main branch yet.
+
+However, if you recently [installed debootstick from the PPA](https://github.com/drakkar-lig/debootstick/wiki/Installation#installation-from-ppa-ubuntu), you have it available.
 
 This can be achieved by using qemu disk driver `virtio-blk-pci` and its options `logical_block_size` and `physical_block_size`.
 At the time of this writing, the default BIOS cannot boot such a device, but we can use UEFI and OVMF as described above.
