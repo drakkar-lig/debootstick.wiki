@@ -3,7 +3,7 @@ The most simple way of generating a bootable image using debootstick is to follo
 
 1. Generate a chroot environment:
  ```
- debootstrap --arch=amd64 --variant=minbase focal /tmp/focal_chroot # use different path in case /tmp/ is mounted noexec
+ debootstrap --arch=amd64 --variant=minbase focal /tmp/focal_chroot  # use different path in case /tmp/ is mounted noexec
  ```
  
 2. Customize it:
@@ -19,11 +19,11 @@ The most simple way of generating a bootable image using debootstick is to follo
  $ debootstick /tmp/focal_chroot /tmp/img
  ```
  
-4. Test it with kvm.
+4. Test it with qemu/kvm.
  ```
- $ cp /tmp/img /tmp/imgtest      # let's work on a copy
- $ truncate -s 2G /tmp/imgtest   # simulate a copy on a 2G-large USB stick
- $ kvm -m 1024 -hda /tmp/imgtest # the test itself
+ $ cp /tmp/img /tmp/imgtest       # let's work on a copy
+ $ truncate -s 16G /tmp/imgtest   # simulate a copy on a 16G-large USB stick
+ $ kvm -m 2048 -hda /tmp/imgtest  # the test itself
  ```
  
 5. Copy the boot image to a USB stick or disk.
