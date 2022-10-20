@@ -16,10 +16,10 @@ $ kvm -drive file=img_on_drive,media=disk,format=raw -m 2048
 Note: `kvm` is a shortcut for `qemu-system-x86_64 -enable-kvm` (i.e., `qemu` with the option leveraging the CPU instruction set for virtualization and related kernel module).
 
 
-# Using kvm serial terminal
+# Using qemu serial terminal
 When working on a minimal OS (no graphical system), it is often convenient to use the emulated serial line of the virtual machine. The added value of this is that you can test the OS without leaving your current terminal.
 
-In order to achieve this, we can use the following option of kvm:
+In order to achieve this, we can use the following option of `qemu`:
 ```
 -serial mon:stdio
 ```
@@ -33,7 +33,7 @@ You can achieve this by adding the following option to your debootstick command 
 ```
 --config-kernel-bootargs console=ttyS0
 ```
-(In this case, you may want to regenerate the final image without this option when you are done with kvm tests.)
+(In this case, you may want to regenerate the final image without this option when you are done with qemu/kvm tests.)
 
 Here is a sample test:
 ```
@@ -61,21 +61,21 @@ To test the installer mode, you should obviously generate the image with appropr
 $ debootstick --system-type installer [...]
 ```
 
-kvm should be started with a secondary disk, larger than the generated image, in order to simulate the machine internal disk to migrate to.
+`qemu` should be started with a secondary disk, larger than the generated image, in order to simulate the machine internal disk to migrate to.
 This blank disk can be created using:
 ```
 $ touch /tmp/big-disk.dd
 $ truncate -s 1T /tmp/big-disk.dd
 ```
 
-Then, kvm should be started with two simulated disks:
+Then, `qemu` should be started with two simulated disks:
 ```
 $ kvm -m 2048 -serial mon:stdio -drive file=img_on_drive,media=disk,format=raw \
                                 -drive file=/tmp/big-disk.dd,media=disk,format=raw
 ```
 
 # Testing the UEFI boot
-It is possible to test the UEFI boot by adding the following kvm option:
+It is possible to test the UEFI boot by adding the following `qemu` option:
 ```
 -bios /path/to/OVMF.fd
 ```
