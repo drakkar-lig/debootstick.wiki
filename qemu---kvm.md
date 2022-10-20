@@ -1,17 +1,20 @@
 
-Repeatedly copying an image on a Flash drive can quickly destroy it. It is therefore advised to test the generated image before performing any copy on a real drive. kvm is a convenient tool for this.
+Repeatedly copying an image on a Flash drive can quickly destroy it. It is therefore advised to test the generated image before performing any copy on a real drive. qemu is a convenient tool for this.
 
 # Simulating a copy of the image on a larger drive
 In order to simulate a copy of the image on a larger drive, we copy the file and modify the size of this file copy.
 ```
-$ cp img.dd img_on_drive; truncate -s 2G img_on_drive
+$ cp img.dd img_on_drive; truncate -s 16G img_on_drive
 ```
 
-# Running kvm
-You can then test the image with kvm.
+# Running qemu
+You can then test the image with qemu.
 ```
-$ kvm -hda img_on_drive -m 1024
+$ kvm -drive file=img_on_drive,media=disk,format=raw -m 2048
 ```
+
+Note: `kvm` is a shortcut for `qemu-system-x86_64 -enable-kvm` (i.e., `qemu` with the option leveraging the CPU instruction set for virtualization and related kernel module).
+
 
 # Using kvm serial terminal
 When working on a minimal OS (no graphical system), it is often convenient to use the emulated serial line of the virtual machine. The added value of this is that you can test the OS without leaving your current terminal.
@@ -34,7 +37,7 @@ You can achieve this by adding the following option to your debootstick command 
 
 Here is a sample test:
 ```
-$ kvm -m 1024 -drive file=img_on_drive,media=disk,format=raw -serial mon:stdio
+$ kvm -m 2048 -drive file=img_on_drive,media=disk,format=raw -serial mon:stdio
 [...grub menu...]
 [...possibly kernel messages...]
 [...]
@@ -67,7 +70,7 @@ $ truncate -s 1T /tmp/big-disk.dd
 
 Then, kvm should be started with two simulated disks:
 ```
-$ kvm -m 1024 -serial mon:stdio -drive file=img_on_drive,media=disk,format=raw \
+$ kvm -m 2048 -serial mon:stdio -drive file=img_on_drive,media=disk,format=raw \
                                 -drive file=/tmp/big-disk.dd,media=disk,format=raw
 ```
 
@@ -99,6 +102,9 @@ Then, add the following options to your `qemu` command line:
 -drive if=pflash,format=raw,unit=1,file=OVMF_VARS.ms.fd \
 -global ICH9-LPC.disable_s3=1
 ```
+
+(note: the `-bios` option introduced in previous section for basic UEFI boot is no longer needed in this case.)
+
 On first boot, the UEFI shell may be started, because this is the 1st entry in default boot order.
 You can type "exit", then the BIOS configuration interface will be printed.
 Select `Boot Maintenance Manager`, `Boot Options`, `Change Boot Order` and set the qemu disk first.
@@ -132,4 +138,4 @@ $ kvm -bios /usr/share/ovmf/OVMF.fd -serial mon:stdio -m 4096 \
 
 # Troubleshooting
 
-The default amount of memory is 128Mb, which is very low for operating systems nowadays. If the system fails to boot for obscure reasons, try to increase this amount by using the `-m` option.
+Qemu-KVM proposes 128MB of RAM by default, which is very low for operating systems nowadays and will probably make the OS fail to boot with obscure error messages. You should increase this amount by using the `-m` option.
