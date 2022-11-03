@@ -136,4 +136,4 @@ $ kvm -bios /usr/share/ovmf/OVMF.fd -serial mon:stdio -m 4096 \
 
 Qemu-KVM proposes 128MB of RAM by default, which is very low for operating systems nowadays and will probably make the OS fail to boot with obscure error messages. You should increase this amount by using the `-m` option.
 
-If the image boots properly with `qemu-kvm` but fails to boot on real hardware, then the image probably misses a specific driver for this hardware. Installing this missing driver in the chroot before running `debootstick` should solve the issue. See the FAQ for more info.
+If the image boots properly with `qemu-kvm` but fails to boot on real hardware, then the image probably misses a specific driver for this hardware. Installing this missing driver in the chroot before running `debootstick` should solve the issue. See the [**FAQ**](FAQ) for more info.
