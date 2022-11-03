@@ -17,4 +17,6 @@ sudo apt install debootstick
 ```
 
 # Installation from source
-If you want to install `debootstick` in older systems or get the latest improvements, you can clone this repository and type "make install" as root.
+If you want to install `debootstick` in older systems or get the latest improvements, you can clone this repository.
+Then, for a regular install, type "make install" as root.
+From version 2.8, you can also run `./debootstick` from the source directory directly.
