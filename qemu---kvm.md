@@ -84,9 +84,7 @@ Recent operating systems provide this file at path `/usr/share/ovmf/OVMF.fd` if 
 
 # Testing Secure-Boot
 
-Note: as of now (January 20, 2022), handling of Secure-Boot is not merged into the main branch yet.
-
-However, if you recently [installed debootstick from the PPA](https://github.com/drakkar-lig/debootstick/wiki/Installation#installation-from-ppa-ubuntu), you have it available.
+Note: Secure-Boot handling appeared in version 2.8.
 
 It is possible to test Secure Boot by using the following steps (assuming debian bullseye host OS):
 ```
@@ -119,9 +117,7 @@ root@vm-debian:~#
 
 # Simulating disks with non-default sector size
 
-Note: as of now (January 20, 2022), handling of non-default sector size is not merged into the main branch yet.
-
-However, if you recently [installed debootstick from the PPA](https://github.com/drakkar-lig/debootstick/wiki/Installation#installation-from-ppa-ubuntu), you have it available.
+Note: handling of non-default sector size appeared in version 2.8.
 
 This can be achieved by using qemu disk driver `virtio-blk-pci` and its options `logical_block_size` and `physical_block_size`.
 At the time of this writing, the default BIOS cannot boot such a device, but we can use UEFI and OVMF as described above.
@@ -139,3 +135,5 @@ $ kvm -bios /usr/share/ovmf/OVMF.fd -serial mon:stdio -m 4096 \
 # Troubleshooting
 
 Qemu-KVM proposes 128MB of RAM by default, which is very low for operating systems nowadays and will probably make the OS fail to boot with obscure error messages. You should increase this amount by using the `-m` option.
+
+If the image boots properly with `qemu-kvm` but fails to boot on real hardware, then the image probably misses a specific driver for this hardware. Installing this missing driver in the chroot before running `debootstick` should solve the issue. See the FAQ for more info.
